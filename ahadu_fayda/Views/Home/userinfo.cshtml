@@ -1,0 +1,67 @@
+﻿@model ahadu_fayda.Models.FaydaUserInfo
+
+
+@{
+    ViewData["Title"] = "userinfo";
+}
+
+<h1 class="page-title">Fayda User Info</h1>
+
+<div id="exportArea" class="card p-3 shadow-sm">
+    <h4 class="section-title">Information Available in FYDA</h4>
+    <hr />
+
+    <dl class="row info-list">
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Picture)</dt>
+        <dd class="col-sm-10">
+            @if (Model.Picture != null && Model.Picture.Length > 0)
+            {
+                <img src="@Model.Picture" alt="Employee Photo"
+                     width="130" height="130"
+                     class="profile-image" />
+            }
+            else
+            {
+                <span>No picture available</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Sub)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Sub)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Birthdate)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Birthdate)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Gender)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Gender)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Name)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Phone_Number)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Phone_Number)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Email)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Email)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Address.Country)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Address.Country)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Address.Region)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Address.Region)</dd>
+    </dl>
+</div>
+
+<div class="mt-3">
+    <button class="btn btn-danger" id="btnExport">Export to PDF</button>
+    <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/html2canvas.min.js"></script>
+    <script src="~/js/jspdf.umd.min.js"></script>
+    <script src="~/js/export-pdf.js"></script>
+
+    
+}
